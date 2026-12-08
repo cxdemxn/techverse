@@ -1,0 +1,15 @@
+{
+  "name": "techverse-ecosystem",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m shared.api.server",
+    "seed": "python3 -m shared.api.seed",
+    "test": "python3 -m unittest discover -s tests -v",
+    "test:e2e": "node tests/browser.mjs",
+    "check": "node --check shared/web/ui.js && node --check techverse-global/app.js && node --check tg-housing/app.js && node --check tg-management/app.js && python3 -m compileall -q shared/api"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0"
+  }
+}

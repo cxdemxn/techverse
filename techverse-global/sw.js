@@ -1,0 +1,7 @@
+const CACHE='techverse-global-tech7';
+const FILES=['/shared/web/tokens.css?v=taste6','/shared/web/modern-tech.css?v=tech7','/shared/web/fonts.css','/shared/web/fonts/font-0.ttf','/shared/web/fonts/font-1.ttf','/shared/web/fonts/font-2.ttf','/shared/web/fonts/font-3.ttf','/shared/web/fonts/font-4.ttf','/shared/web/fonts/font-5.ttf','/shared/web/fonts/font-6.ttf','/shared/web/fonts/font-7.ttf','/shared/web/fonts/font-8.ttf','/techverse-global/offline.html','/techverse-global/style.css?v=tech7','/shared/web/style.css?v=tech7','/shared/web/tokens.css?v=tech7','/shared/web/theme.css?v=tech7'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('techverse-global-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/'))return;
+if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.open(CACHE).then(c=>c.match('/techverse-global/offline.html'))));return;}
+if(FILES.includes(u.pathname+u.search))e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(e.request,copy)));}return r;}).catch(()=>caches.open(CACHE).then(c=>c.match(e.request))));});

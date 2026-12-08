@@ -1,0 +1,3 @@
+/* Shared brand: neutral paper, ink, and TechVerse gold. */
+:root{color-scheme:light;--bg:#f7f7f5;--surface:#fff;--ink:#20211f;--accent:#985b14;--muted:#60625d;--soft:#eeeee9;--line:#e4e5df;--gold:#edb452;--charcoal:#20211f;--on-accent:#fff;--chart-income:#985b14;--chart-expense:#babcb5;--sidebar:#f7f7f5;--display:'Imbue',Georgia,serif;--text:'Albert Sans',Arial,sans-serif;--chart-1:var(--accent);--chart-2:#91958b;--chart-muted:#91958b;--grid:#e4e5df;--axis-ink:var(--muted)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111;--surface:#1b1b1b;--ink:#f6f6f2;--accent:#edb452;--muted:#b4b4ae;--soft:#282828;--line:#373737;--on-accent:#171717;--chart-income:#edb452;--chart-expense:#777;--sidebar:#111;--grid:#373737;--axis-ink:#b4b4ae}

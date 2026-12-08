@@ -1,0 +1,4 @@
+# Optional for the core application; required for printable QR onboarding PDFs.
+reportlab>=4.4,<5
+# Use a production WSGI server behind HTTPS; never deploy the development server.
+gunicorn>=23,<26

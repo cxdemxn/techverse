@@ -1,0 +1,46 @@
+/* TG Housing's supplied blue-and-white identity. Shared layouts stay intact. */
+body.housing,
+body.housing:not(.app-screen){
+  --housing-blue:#100b88;--housing-white:#fff;
+  --bg:#fff;--surface:#fff;--soft:#eff1fb;--ink:#171b36;
+  --muted:#555b76;--line:#dce0ef;--accent:var(--housing-blue);
+  --on-accent:#fff;--gold:var(--housing-blue);--charcoal:var(--housing-blue);
+  --chart-income:var(--accent);--sidebar:var(--bg);
+}
+html[data-theme=dark] body.housing,
+html[data-theme=dark] body.housing:not(.app-screen){
+  --bg:#111214;--surface:#1b1d24;--soft:#252833;--ink:#f6f7ff;
+  --muted:#bbc1d8;--line:#383d50;--accent:#b7c3ff;--on-accent:#100b88;
+  --gold:var(--accent);--charcoal:var(--housing-blue);
+}
+.housing h1,.housing h2,.housing .brand,.housing .text-link,.housing .text-button{color:var(--accent)}
+.housing .primary,.housing .category-tabs button.active,.housing .save-property.selected{background:var(--accent);color:var(--on-accent)}
+.housing .primary:hover{background:var(--housing-blue);color:var(--housing-white)}
+.housing .secondary:hover{background:var(--accent);color:var(--on-accent)}
+.housing .brand-icon{background:var(--housing-blue)!important}
+.housing .housing-search,.housing .filters{background:var(--soft)}
+.housing .housing-search :is(input,select):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.housing .property-card{background:var(--soft)}
+.housing .property-card:focus-within{--ink:#fff;--muted:#e2e6ff;--accent:#fff;background:var(--housing-blue);color:var(--ink)}
+.housing .property-card:focus-within .save-property{background:#fff;color:var(--housing-blue)}
+.housing .property-card:focus-within .save-property.selected{background:var(--housing-blue);color:#fff;outline:2px solid #fff}
+.housing .apartment-banner,.housing .footer,.housing .basket-bar{
+  --ink:#fff;--muted:#e2e6ff;--accent:#fff;--bg:var(--housing-blue);--on-accent:var(--housing-blue);
+  background:var(--housing-blue);color:#fff;
+}
+.housing .apartment-banner .button,.housing .basket-bar .button{background:#fff;color:var(--housing-blue)}
+.housing .footer .footer-name{color:#fff}
+.housing :is(input,select,textarea){accent-color:var(--accent)}
+@media(hover:hover){
+  .housing .property-card:hover{--ink:#fff;--muted:#e2e6ff;--accent:#fff;background:var(--housing-blue);color:var(--ink)}
+  .housing .property-card:hover .save-property{background:#fff;color:var(--housing-blue)}
+  .housing .property-card:hover .save-property.selected{background:var(--housing-blue);color:#fff;outline:2px solid #fff}
+}
+
+/* Frame the supplied full wordmark, excluding screenshot gutters and excess margin. */
+.housing .housing-logo{position:relative;display:block;width:168px;height:84px;flex-shrink:0;overflow:hidden;background:#fff}
+.housing .housing-logo img{position:absolute;width:190px;max-width:none;height:auto;left:-11px;top:-32px}
+.housing .housing-logo-blue{opacity:0}
+.housing .footer .housing-logo{background:var(--housing-blue)}
+.housing .footer .housing-logo-blue{opacity:1}
+@media(max-width:600px){.housing .header-inner{gap:12px}.housing .public-header .housing-logo{width:140px;height:70px}.housing .public-header .housing-logo img{width:158px;left:-9px;top:-27px}}
